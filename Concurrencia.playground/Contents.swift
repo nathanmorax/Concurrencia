@@ -1,18 +1,27 @@
 import Cocoa
 import Foundation
 
-let semaphore = DispatchSemaphore(value: 4)
+// Grand Central Dispatch
 
-for i in 1...12 {
-    DispatchQueue.global().async() {
-        semaphore.wait()
-        defer { semaphore.signal() }
-        print("Downloading image \(i)")
-        // Simulate a network wait
-        Thread.sleep(forTimeInterval: Double.random(in: 3...4))
-        print("Finished \(i)")
+let cargar = LectorDeMusica()
+
+cargar.cargarMusica()
+
+class LectorDeMusica {
+    
+    func cargarMusica()  {
+        
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            guard let self = self else { return }
+            Thread.sleep(forTimeInterval: Double.random(in: 3...4))
+            
+            DispatchQueue.main.async {
+                print("Se descargo la musica")
+            }
+        }
     }
 }
+
 
 //race condition: cuando varios threads o procesos estan echando carreras para ejecutar algo o leer un valor, provocando que la ejecucion sea incorrecta o el valor se corrompa
 //
@@ -34,7 +43,7 @@ class LectorDeArchivos {
     func leerArchivoPesado() {
         semaphore.wait()
         defer { semaphore.signal() }
-
+        
         if archivoLeido {
             print("archivo en cache")
             return
