@@ -1,18 +1,18 @@
 import Cocoa
 import Foundation
 
-//let semaphore = DispatchSemaphore(value: 4)
-//
-//for i in 1...12 {
-//    DispatchQueue.global().async() {
-//        semaphore.wait()
-//        defer { semaphore.signal() }
-//        print("Downloading image \(i)")
-//        // Simulate a network wait
-//        Thread.sleep(forTimeInterval: Double.random(in: 3...4))
-//        print("Finished \(i)")
-//    }
-//}
+let semaphore = DispatchSemaphore(value: 4)
+
+for i in 1...12 {
+    DispatchQueue.global().async() {
+        semaphore.wait()
+        defer { semaphore.signal() }
+        print("Downloading image \(i)")
+        // Simulate a network wait
+        Thread.sleep(forTimeInterval: Double.random(in: 3...4))
+        print("Finished \(i)")
+    }
+}
 
 //race condition: cuando varios threads o procesos estan echando carreras para ejecutar algo o leer un valor, provocando que la ejecucion sea incorrecta o el valor se corrompa
 //
